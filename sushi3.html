@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushi Street Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      background: #fff8f0;
+      color: #333;
+    }
+
+    header {
+      background-color: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    #basket {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: #1e88e5;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    #search {
+      margin: 20px auto;
+      padding: 10px;
+      width: 90%;
+      max-width: 500px;
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .item {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      transform: scale(1.02);
+    }
+
+    .item-info {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .item-info h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .item-info p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .item-info span {
+      color: #0d47a1;
+      font-weight: bold;
+    }
+
+    .item img {
+      width: 200px;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      background-color: #bbdefb;
+      color: #333;
+    }
+
+    #basketItems {
+      display: none;
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      max-width: 300px;
+      z-index: 1000;
+    }
+
+    #basketItems ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+    }
+
+    #basketItems li {
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #basketItems button {
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    #checkoutBtn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #43a047;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sushi Street</h1>
+    <p>Fresh Flavors from the East</p>
+    <div id="basket">🛒 Basket (Rs <span id="total">0</span>)</div>
+  </header>
+
+  <input type="text" id="search" placeholder="Search Menu Items...">
+
+  <div class="menu" id="menu">
+    <div class="item" data-name="California Roll" data-price="999">
+      <div class="item-info">
+        <h3>California Roll</h3>
+        <p>Classic sushi roll filled with crab, avocado, and cucumber.</p>
+        <span>Rs 999</span>
+      </div>
+      <img src="images/california_roll.jpg" alt="California Roll">
+    </div>
+
+    <div class="item" data-name="Spicy Tuna Roll" data-price="1099">
+      <div class="item-info">
+        <h3>Spicy Tuna Roll</h3>
+        <p>Bold and spicy tuna roll with creamy mayo and crisp veggies.</p>
+        <span>Rs 1099</span>
+      </div>
+      <img src="images/spicy_tuna_roll.jpg" alt="Spicy Tuna Roll">
+    </div>
+
+    <div class="item" data-name="Miso Soup" data-price="399">
+      <div class="item-info">
+        <h3>Miso Soup</h3>
+        <p>Traditional Japanese soup with tofu, seaweed, and green onions.</p>
+        <span>Rs 399</span>
+      </div>
+      <img src="images/miso_soup.jpg" alt="Miso Soup">
+    </div>
+
+    <div class="item" data-name="Teriyaki Chicken" data-price="899">
+      <div class="item-info">
+        <h3>Teriyaki Chicken</h3>
+        <p>Grilled chicken glazed with savory teriyaki sauce and sesame seeds.</p>
+        <span>Rs 899</span>
+      </div>
+      <img src="images/teriyaki_chicken.jpg" alt="Teriyaki Chicken">
+    </div>
+  </div>
+
+  <div id="basketItems">
+    <h4>Your Basket</h4>
+    <ul id="basketList"></ul>
+    <a href="checkout.html">
+      <button id="checkoutBtn">Proceed to Checkout</button>
+    </a>
+  </div>
+
+  <div class="toast" id="toast">Item added to basket</div>
+
+  <footer>
+    &copy; 2025 Sushi Street. Fresh Flavors from the East.
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const items = document.querySelectorAll('.item');
+    const basket = JSON.parse(localStorage.getItem('basket')) || [];
+    const basketList = document.getElementById('basketList');
+    const basketItems = document.getElementById('basketItems');
+    const totalSpan = document.getElementById('total');
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function updateBasket() {
+      basketList.innerHTML = '';
+      let total = 0;
+      const grouped = {};
+
+      basket.forEach(item => {
+        if (!grouped[item.name]) {
+          grouped[item.name] = { ...item, quantity: 1 };
+        } else {
+          grouped[item.name].quantity++;
+        }
+      });
+
+      Object.values(grouped).forEach(item => {
+        total += item.price * item.quantity;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          ${item.name} × ${item.quantity} - Rs ${item.price * item.quantity}
+          <button onclick="removeGroupedItem('${item.name}')">Remove</button>
+        `;
+        basketList.appendChild(li);
+      });
+
+      totalSpan.textContent = total;
+
+      // ✅ Save basket to localStorage so checkout page can use it
+      localStorage.setItem('basket', JSON.stringify(basket));
+    }
+
+    function removeGroupedItem(name) {
+      const index = basket.findIndex(item => item.name === name);
+      if (index !== -1) {
+        basket.splice(index, 1);
+        updateBasket();
+      }
+    }
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        const name = item.getAttribute('data-name');
+        const price = parseInt(item.getAttribute('data-price'));
+        basket.push({ name, price });
+        updateBasket();
+        showToast(`${name} added to basket`);
+      });
+    });
+
+    document.getElementById('basket').addEventListener('click', () => {
+      basketItems.style.display = basketItems.style.display === 'block' ? 'none' : 'block';
+    });
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+      items.forEach(item => {
+        const name = item.querySelector('h3').textContent.toLowerCase();
+        item.style.display = name.includes(query) ? 'flex' : 'none';
+      });
+    });
+
+    // ✅ Load basket on page load
+    updateBasket();
+  </script>
+</body>
+</html>

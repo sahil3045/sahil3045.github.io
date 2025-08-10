@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weekly Meal Plans - PROTON Meals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #e3f2fd; /* Light blue */
+  color: #333;
+}
+
+
+    header {
+      background-color: #FF8DAA;
+      padding: 20px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin: 0;
+    }
+
+    header a {
+      color: white;
+      font-size: 16px;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background-color: #FF5D87;
+      transition: background-color 0.3s;
+    }
+
+    header a:hover {
+      background-color: #FF8DAA;
+    }
+
+    section {
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 36px;
+      color: #444;
+    }
+
+    .meal-plan-cards {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .meal-plan-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 280px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meal-plan-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .meal-plan-card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .meal-plan-card p {
+      font-size: 16px;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .meal-plan-card .cta-button {
+      background-color: #FF8DAA;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .meal-plan-card:hover {
+      transform: scale(1.05);
+    }
+
+    .meal-plan-card .cta-button:hover {
+      background-color: #FF5D87;
+    }
+
+    .custom-meal-section {
+      padding: 40px;
+      background-color: #e3f2fd;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;    
+    }
+
+    .custom-meal-section h3 {
+      font-size: 28px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .custom-meal-section p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 30px;
+      max-width: 700px;
+    }
+
+    .custom-meal-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .custom-meal-option {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .custom-meal-option select {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      border: 2px solid #FF8DAA;
+      background-color: #fff;
+      color: #333;
+      width: 100%;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%23FF5D87" d="M6 8L0 0h12z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px;
+    }
+
+    .custom-meal-option select:focus {
+      outline: none;
+      border-color: #FF5D87;
+      box-shadow: 0 0 0 3px rgba(255, 93, 135, 0.2);
+    }
+
+    .custom-meal-option .price {
+      font-size: 14px;
+      color: #FF5D87;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FF1493 !important;
+      margin-bottom: 10px;
+    }
+
+    .contact-us-section {
+      background-color: #FF8DAA;
+      padding: 20px 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .contact-us-section h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .contact-us-section p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .custom-meal-section .cta-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: auto;            
+      padding: 12px 24px;
+      background-color: #FF8DAA;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    .custom-meal-section .cta-button:hover {
+      background-color: #FF5D87;
+    }
+
+    footer {
+      background-color: #FF8DAA;
+      padding: 20px 40px;
+      color: white;
+      text-align: center;
+    }
+
+    .highlight-headline {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #FF5D87;
+      font-weight: 600;
+    }
+
+    .highlight-description {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Custom Dropdown Styles */
+    .custom-meal-option select {
+      display: none;
+    }
+
+    .custom-dropdown {
+      position: relative;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 8px;
+      border: 2px solid #FF8DAA;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-selected {
+      padding: 12px 16px;
+      font-size: 16px;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-height: 250px;
+      overflow-y: auto;
+      z-index: 1;
+    }
+
+    .dropdown-item {
+      padding: 12px 16px;
+      font-size: 16px;
+      color: #333;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #FF5D87;
+      color: white;
+    }
+
+    .custom-dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .custom-dropdown.open .dropdown-selected {
+      background-color: #FF8DAA;
+      color: white;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background-color: #ccc;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .toggle-switch:before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      background-color: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .toggle-switch.active {
+      background-color: #FF8DAA;
+    }
+
+    .toggle-switch.active:before {
+      transform: translateX(30px);
+    }
+   
+    .cta-button:hover {
+  background-color: #C7436D;
+}
+
+    .toggle-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .toggle-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #444;
+    }
+   
+    .contact-btn {
+  background-color: #E75480;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.3s;
+  font-weight: 600;
+}
+
+.contact-btn:hover {
+  background-color: #C7436D;
+  transform: scale(1.05);
+}
+.contact-us-section h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>PROTON</h1>
+    <div>
+      <a href="./menu.html" class="browse-normal">Browse All Restaurants</a>
+    </div>
+  </header>
+
+  <!-- Custom Meal Creation Section -->
+  <section class="custom-meal-section">
+    <h3>Create Your Own Meal at PROTON</h3>
+    <p>Customize your meal by selecting your protein, carbs, shakes, and extras. Our team will prepare a personalized meal just for you.</p>
+
+    <div class="custom-meal-options">
+      <!-- Protein Dropdown -->
+      <div class="custom-meal-option">
+        <h4>Choose Your Protein</h4>
+        <div class="custom-dropdown">
+          <div class="dropdown-selected">Select Protein</div>
+          <div class="dropdown-menu">
+            <div class="dropdown-item">Chicken - ₹260 (250g)</div>
+            <div class="dropdown-item">Tofu - ₹175 (250g)</div>
+            <div class="dropdown-item">Fish - ₹400 (250g)</div>
+            <div class="dropdown-item">Mutton - ₹380 (250g)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carb Dropdown -->
+      <div class="custom-meal-option">
+        <h4>Choose Your Carb</h4>
+        <div class="custom-dropdown">
+          <div class="dropdown-selected">Select Carb</div>
+          <div class="dropdown-menu">
+            <div class="dropdown-item">Quinoa - ₹150 (100g)</div>
+            <div class="dropdown-item">Rice - ₹110 (150g)</div>
+            <div class="dropdown-item">Sweet Potato - ₹190 (150g)</div>
+            <div class="dropdown-item">Pasta - ₹150 (150g)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Protein Shake Dropdown -->
+      <div class="custom-meal-option">
+        <h4>Choose Your Protein Shake</h4>
+        <div class="custom-dropdown">
+          <div class="dropdown-selected">Select Shake</div>
+          <div class="dropdown-menu">
+            <div class="dropdown-item">Chocolate - ₹110 (250ml)</div>
+            <div class="dropdown-item">Vanilla - ₹110 (250ml)</div>
+            <div class="dropdown-item">Strawberry - ₹110 (250ml)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra Dropdown -->
+      <div class="custom-meal-option">
+        <h4>Choose Your Extra</h4>
+        <div class="custom-dropdown">
+          <div class="dropdown-selected">Select Extra</div>
+          <div class="dropdown-menu">
+            <div class="dropdown-item">Avocado - ₹25 (50g)</div>
+            <div class="dropdown-item">Almonds - ₹50 (30g)</div>
+            <div class="dropdown-item">Peanut Butter - ₹60 (30g)</div>
+            <div class="dropdown-item">Hummus - ₹90 (40g)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="checkout.html" class="cta-button">Create Your Meal</a>
+  </section>
+
+  <!-- Weekly Meal Plan Section -->
+  <section>
+    <div class="highlight-headline">Not Sure What to Pick?</div>
+    <p class="highlight-description">At PROTON, we specialize in protein-rich meals designed to fuel your fitness journey. Explore our expertly curated weekly meal plans, crafted to support your fitness and health goals with ease and flavor.</p>
+
+    <div class="meal-plan-cards">
+      <div class="meal-plan-card">
+        <img src="https://source.unsplash.com/280x180/?meal,protein" alt="1-Week Meal Plan">
+        <h3>1-Week Meal Plan</h3>
+        <p>Perfect for those looking to kickstart their fitness journey with balanced, protein-rich meals.</p>
+        <p class="price">₹2999</p>
+        <a href="./pro_v.html" class="cta-button">Know More</a>
+      </div>
+
+      <div class="meal-plan-card">
+        <img src="https://source.unsplash.com/280x180/?meal,healthy" alt="2-Week Meal Plan">
+        <h3>2-Week Meal Plan</h3>
+        <p>Ideal for building momentum in your fitness journey with two weeks of nutritious, protein-packed meals.</p>
+        <p class="price">₹4999</p>
+        <a href="./pro_v.html" class="cta-button">Know More</a>
+      </div>
+
+      <div class="meal-plan-card">
+        <img src="https://source.unsplash.com/280x180/?fitness,protein" alt="4-week Meal Plan">
+        <h3>4-week Meal Plan</h3>
+        <p>A comprehensive plan to help you stay on track for a month, with varied meals each week.</p>
+        <p class="price">₹9999</p>
+        <a href="./pro_v.html" class="cta-button">Know More</a>
+      </div>
+
+      <div class="meal-plan-card">
+        <img src="https://source.unsplash.com/280x180/?mealprep,fitness" alt="12-week Meal Plan">
+        <h3>12-week Meal Plan</h3>
+        <p>The ultimate 3-month guide to healthy eating, packed with flavorful, balanced meals designed to support lasting fitness.</p>
+        <p class="price">₹25999</p>
+        <a href="./pro_v.html" class="cta-button">Know More</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('.custom-dropdown').forEach(dropdown => {
+      const selected = dropdown.querySelector('.dropdown-selected');
+      const menu = dropdown.querySelector('.dropdown-menu');
+
+      selected.addEventListener('click', () => {
+        dropdown.classList.toggle('open');
+      });
+
+      menu.querySelectorAll('.dropdown-item').forEach(item => {
+        item.addEventListener('click', () => {
+          selected.innerHTML = item.innerHTML;
+          dropdown.classList.remove('open');
+        });
+      });
+    });
+   
+    // Meal Pricing Calculation
+const priceMap = {
+  'Chicken': 260,
+  'Tofu': 175,
+  'Fish': 400,
+  'Mutton': 380,
+  'Quinoa': 150,
+  'Rice': 110,
+  'Sweet Potato': 190,
+  'Pasta': 150,
+  'Chocolate': 110,
+  'Vanilla': 110,
+  'Strawberry': 110,
+  'Avocado': 25,
+  'Almonds': 50,
+  'Peanut Butter': 60,
+  'Hummus': 90
+};
+
+function getSelectedItems() {
+  const selectedItems = document.querySelectorAll('.dropdown-selected');
+  return Array.from(selectedItems).map(sel => sel.textContent.split(' - ')[0]);
+}
+
+function calculateTotal() {
+  const items = getSelectedItems();
+  let total = 0;
+  items.forEach(item => {
+    if (priceMap[item]) {
+      total += priceMap[item];
+    }
+  });
+  return total;
+}
+
+// Create a summary and inject before the button
+const summary = document.createElement('div');
+summary.style.marginTop = '20px';
+summary.style.fontSize = '18px';
+summary.style.fontWeight = '600';
+summary.style.color = '#444';
+document.querySelector('.custom-meal-section').insertBefore(summary, document.querySelector('.cta-button'));
+
+function updateSummary() {
+  const total = calculateTotal();
+  summary.innerHTML = `Total: ₹${total}`;
+}
+
+// Attach update listener to each dropdown
+document.querySelectorAll('.dropdown-menu .dropdown-item').forEach(item => {
+  item.addEventListener('click', updateSummary);
+});
+
+  </script>
+ 
+<section class="contact-us-section" style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+  <div style="display: flex; align-items: center; gap: 20px;">
+    <div>
+      <h2 style="margin: 0;">Want a Custom Plan?</h2>
+    </div>
+    <a href="./Contact_us.html" class="cta-button contact-btn">Contact Us</a>
+  </div>
+</section>
+
+
+  <footer>
+    <p>&copy; 2025 PROTON | All rights reserved</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurant Menus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #ff7043;
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 18px;
+    }
+
+    #search {
+      margin: 30px auto;
+      padding: 14px;
+      width: 90%;
+      max-width: 600px;
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    section {
+      padding: 40px 5%;
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .restaurant {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .restaurant:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .restaurant img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .restaurant h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin: 0;
+      color: #e65100;
+      text-align: center;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .rating {
+      color: #fbc02d;
+      font-size: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      background-color: #ffccbc;
+      color: #333;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 30px;
+      }
+
+      .restaurant img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Explore Our Finest Menus</h1>
+  <p>Ten Unique Restaurants • One Amazing Experience</p>
+</header>
+
+<input type="text" id="search" placeholder="Search Restaurants...">
+
+<section>
+  <div class="grid">
+    
+    <a href="./gourmet1.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=120&h=120&fit=crop" alt="Gourmet Delight">
+      <h2>Gourmet Delight</h2>
+      <p class="description">Elegant flavors crafted with culinary precision.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️☆</div>
+    </div></a>
+
+    <a href="./spice2.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1613145998073-e9185f2fc218?w=120&h=120&fit=crop" alt="Spice & Soul">
+      <h2>Spice & Soul</h2>
+      <p class="description">Authentic Indian spices that touch the soul.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+    </div></a>
+
+    <a href="./sushi3.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=120&h=120&fit=crop" alt="Sushi Street">
+      <h2>Sushi Street</h2>
+      <p class="description">Fresh, handcrafted sushi rolls daily.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️☆</div>
+    </div></a>
+
+    <a href="./pasta4.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1603133872878-684f0747f01b?w=120&h=120&fit=crop" alt="Pasta Paradise">
+      <h2>Pasta Paradise</h2>
+      <p class="description">Hearty Italian classics and cheesy delights.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+    </div></a>
+
+    <a href="./bbq5.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb36?w=120&h=120&fit=crop" alt="BBQ Barn">
+      <h2>BBQ Barn</h2>
+      <p class="description">Smoked meats and fire-grilled favorites.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️☆</div>
+    </div></a>
+
+    <a href="./taco6.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1601924928161-73f8c3c10cbe?w=120&h=120&fit=crop" alt="Taco Town">
+      <h2>Taco Town</h2>
+      <p class="description">Taco Tuesdays just got a major upgrade!</p>
+      <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+    </div></a>
+
+    <a href="./vegan7.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1584270354949-0f92f003f98d?w=120&h=120&fit=crop" alt="Vegan Valley">
+      <h2>Vegan Valley</h2>
+      <p class="description">Plant-based goodness for every palate.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️☆</div>
+    </div></a>
+
+    <a href="./desi10.html"><div class="restaurant">
+      <img src="https://images.unsplash.com/photo-1600628422019-028f5b427ff1?w=120&h=120&fit=crop" alt="Desi Dhaba">
+      <h2>Desi Dhaba</h2>
+      <p class="description">Traditional North Indian roadside flavors.</p>
+      <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+    </div></a>
+
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Foodie World. Designed with love to elevate your dining experience.
+</footer>
+
+<script>
+  const searchInput = document.getElementById('search');
+  const restaurantCards = document.querySelectorAll('.restaurant');
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+    restaurantCards.forEach(card => {
+      const name = card.querySelector('h2').textContent.toLowerCase();
+      card.style.display = name.includes(query) ? 'flex' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>

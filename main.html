@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proton - Protein Rich Food Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .cta-button {
+      background-color: #FF8DAA;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .cta-button:hover {
+      background-color: #FF5D87;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      background: linear-gradient(to right, #fff, #E3F2FD);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #666;
+    }
+
+    .featured {
+      padding: 60px 40px;
+      background-color: #ffffff;
+    }
+
+    .featured h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #444;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .card {
+      background: #f9f9f9;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 280px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .card h4 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .user-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #FF8DAA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .user-icon svg {
+      fill: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <div style="background-color: #E3F2FD; color: #4A4A4A; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <h2 style="font-size: 32px; margin: 0; color: #3A3A3A;">PROTON</h2>
+      <h6 style="font-size: 15px; font-weight: 400; color: #6D6D6D; text-decoration: underline;">INDIA'S FIRST PROTEIN RICH FOOD DELIVERY APP</h6>
+    </div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <!-- Login button -->
+      <a href="login.html" class="cta-button" style="background-color: #FFECF1; color: #3A3A3A;">Login</a>
+
+      <!-- Order now -->
+      <a href="./menu.html" class="cta-button">ORDER NOW</a>
+
+      <!-- FAQ -->
+      <a href="faq.html" style="text-decoration: none;">
+        <h5 style="margin: 0; font-size: 16px; color: #4A4A4A; cursor: pointer;" onmouseover="this.style.color='#FF8DAA'" onmouseout="this.style.color='#4A4A4A'">FAQ</h5>
+      </a>
+
+      <!-- User Icon -->
+      <a href="user.html" title="Your Profile" class="user-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+          <path d="M12 12c2.7 0 4.5-1.8 4.5-4.5S14.7 3 12 3 7.5 4.8 7.5 7.5 9.3 12 12 12zm0 1.5c-3 0-9 1.5-9 4.5V21h18v-3c0-3-6-4.5-9-4.5z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Healthy. Tasty. Protein-Packed.</h1>
+    <p>We deliver fresh, delicious protein-rich meals to fuel your day.</p>
+    <a href="./pro.html" class="cta-button">Pro Mode</a>
+  </section>
+
+  <!-- Featured Meals Section -->
+  <section class="featured" id="featured">
+    <h2>Featured Dishes</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://source.unsplash.com/280x200/?chicken,grilled" alt="Grilled Chicken Bowl">
+        <h4>Grilled Chicken Bowl</h4>
+        <p>High-protein meal with grilled chicken, veggies & quinoa.</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/280x200/?tofu,salad" alt="Tofu Power Salad">
+        <h4>Tofu Power Salad</h4>
+        <p>Plant-based protein with crunchy greens and a zingy dressing.</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/280x200/?eggs,breakfast" alt="Protein-Packed Breakfast">
+        <h4>Protein-Packed Breakfast</h4>
+        <p>Start your day with eggs, beans, and whole grains.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

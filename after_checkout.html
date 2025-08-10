@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Status</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      background: #fff8f0;
+      color: #333;
+    }
+
+    header {
+      background-color: #ff7096;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .delivery-time {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 25px;
+      color: #ff7096;
+    }
+
+    .status-box {
+      margin-bottom: 30px;
+    }
+
+    .status-step {
+      font-size: 18px;
+      padding: 10px 15px;
+      border-left: 6px solid #ccc;
+      margin: 10px 0;
+      background: #f9f9f9;
+      border-radius: 4px;
+    }
+
+    .active {
+      border-left-color: #ff7096;
+      background-color: #ffe6ee;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #888;
+    }
+
+    /* Popup styling */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .popup-content h2 {
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+
+    .popup-content .stars span {
+      font-size: 28px;
+      color: #ccc;
+      cursor: pointer;
+    }
+
+    .popup-content .stars span.selected {
+      color: #ffb400;
+    }
+
+    .popup-content textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+
+    .popup-content button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #ff7096;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .popup-content button:hover {
+      background-color: #e65c80;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Thank You! Your Order Has Been Placed 🎉</h1>
+  </header>
+
+  <div class="container">
+    <div class="delivery-time">
+      Estimated Delivery Time: <span id="deliveryTime"></span>
+    </div>
+
+    <div class="status-box">
+      <div class="status-step active" id="status1">🛎️ Order Confirmed</div>
+      <div class="status-step" id="status2">🍳 Preparing</div>
+      <div class="status-step" id="status3">🛵 Out for Delivery</div>
+      <div class="status-step" id="status4">✅ Delivered</div>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 PROTON Restaurant. We hope to serve you again!</footer>
+
+  <!-- Popup -->
+  <div class="popup" id="ratingPopup" style="display: none;">
+    <div class="popup-content">
+      <h2>🎉 Your food has been delivered!</h2>
+      <p>Rate your experience:</p>
+      <div class="stars" id="popupStars">★★★★★</div>
+      <textarea placeholder="Leave a comment about the food or restaurant..."></textarea>
+      <button onclick="submitPopupRating()">Submit Rating</button>
+    </div>
+  </div>
+
+  <script>
+  // Initial random delivery time (15 to 30 mins)
+  let totalSeconds = (Math.floor(Math.random() * 15) + 15) * 60;
+  const deliveryTimeDisplay = document.getElementById("deliveryTime");
+
+  function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  // Regular countdown
+  let countdownInterval = setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds--;
+      deliveryTimeDisplay.textContent = formatTime(totalSeconds);
+    } else {
+      clearInterval(countdownInterval);
+      deliveryTimeDisplay.textContent = "00:00";
+      if (deliveredReached) {
+        setTimeout(showPopup, 800);
+      }
+    }
+  }, 1000);
+
+  // Order status progression
+  const steps = ["status2", "status3", "status4"];
+  let current = 0;
+  let deliveredReached = false;
+
+  function updateStatus() {
+    if (current < steps.length) {
+      document.getElementById(steps[current]).classList.add("active");
+      current++;
+
+      // When delivered
+      if (current === steps.length) {
+        deliveredReached = true;
+        clearInterval(countdownInterval);
+        fastForwardCountdown();
+      }
+    }
+  }
+
+  setInterval(updateStatus, 7000);
+
+  // Fast forward timer to 0 really quick
+  function fastForwardCountdown() {
+    let fastInterval = setInterval(() => {
+      if (totalSeconds > 0) {
+        totalSeconds -= 20;
+        if (totalSeconds < 0) totalSeconds = 0;
+        deliveryTimeDisplay.textContent = formatTime(totalSeconds);
+      } else {
+        clearInterval(fastInterval);
+        deliveryTimeDisplay.textContent = "00:00";
+        setTimeout(showPopup, 800);
+      }
+    }, 15);
+  }
+
+  // Popup logic
+  function showPopup() {
+    document.getElementById("ratingPopup").style.display = "flex";
+  }
+
+  // Stars in popup
+  const popupStars = document.getElementById("popupStars");
+  popupStars.innerHTML = "★★★★★".split("").map(char => `<span>${char}</span>`).join("");
+
+  popupStars.addEventListener("mouseover", (e) => {
+    if (e.target.textContent === "★") {
+      const index = [...popupStars.children].indexOf(e.target);
+      [...popupStars.children].forEach((star, i) => {
+        star.classList.toggle("selected", i <= index);
+      });
+    }
+  });
+
+  popupStars.addEventListener("click", (e) => {
+    if (e.target.textContent === "★") {
+      const index = [...popupStars.children].indexOf(e.target);
+      [...popupStars.children].forEach((star, i) => {
+        star.classList.toggle("selected", i <= index);
+      });
+    }
+  });
+
+  function submitPopupRating() {
+    alert("Thanks for your feedback!");
+    document.getElementById("ratingPopup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us & Send Email</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container, .email-form {
+      width: 90%;
+      max-width: 600px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      display: none;
+    }
+
+    .container.active, .email-form.active {
+      display: block;
+    }
+
+    h1, h2 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .founder-card {
+      background: #E3F2FD;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .founder-card h2 {
+      font-size: 20px;
+      color: #333;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .founder-card h2:hover {
+      color: #007BFF;
+    }
+
+    .founder-card h2::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 120%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-in-out;
+      white-space: nowrap;
+    }
+
+    .founder-card h2:hover::before {
+      opacity: 1;
+    }
+
+    .founder-card h3 {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .founder-card a {
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .founder-card a:hover {
+      text-decoration: underline;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .back-btn {
+      margin-top: 10px;
+      background-color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contact Page -->
+  <div class="container active" id="contactPage">
+    <h1>Our Founders</h1>
+    <hr />
+
+    <div class="founder-card">
+      <h2 data-tooltip="Click to copy">Sahil: 9930830262</h2>
+      <h3>Email: <a onclick="openEmailForm('sahil.kanchan@somaiya.edu')">sahil.kanchan@somaiya.edu</a></h3>
+    </div>
+
+    <div class="founder-card">
+      <h2 data-tooltip="Click to copy">Rohan: 8928200128</h2>
+      <h3>Email: <a onclick="openEmailForm('rohan.suri@somaiya.edu')">rohan.suri@somaiya.edu</a></h3>
+    </div>
+
+    <div class="founder-card">
+      <h2 data-tooltip="Click to copy">Saad: 7304712425</h2>
+      <h3>Email: <a onclick="openEmailForm('saad.waghoo@somaiya.edu')">saad.waghoo@somaiya.edu</a></h3>
+    </div>
+  </div>
+
+  <!-- Send Email Page -->
+  <div class="email-form" id="emailPage">
+    <h2>Send Email</h2>
+    <form onsubmit="sendMail(event)">
+      <label for="to">To:</label>
+      <input type="email" id="to" name="to" readonly>
+
+      <label for="subject">Subject:</label>
+      <input type="text" id="subject" name="subject" required>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Send</button>
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+    </form>
+  </div>
+
+  <script>
+    // Copy phone number
+    document.querySelectorAll('.founder-card h2').forEach(card => {
+      card.addEventListener('click', () => {
+        const number = card.textContent.split(':')[1].trim();
+        navigator.clipboard.writeText(number).then(() => {
+          alert('Phone number copied: ' + number);
+        });
+      });
+    });
+
+    // Show email form
+    function openEmailForm(email) {
+      document.getElementById('to').value = email;
+      document.getElementById('contactPage').classList.remove('active');
+      document.getElementById('emailPage').classList.add('active');
+    }
+
+    // Go back to contact list
+    function goBack() {
+      document.getElementById('emailPage').classList.remove('active');
+      document.getElementById('contactPage').classList.add('active');
+    }
+
+    // Dummy send mail
+    function sendMail(event) {
+      event.preventDefault();
+      alert('Email sent to ' + document.getElementById('to').value + ' (simulation)');
+      goBack();
+    }
+  </script>
+
+</body>
+</html>

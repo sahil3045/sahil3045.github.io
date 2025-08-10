@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weekly Meal Details - PROTON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background-color: #FF8DAA;
+      padding: 20px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin: 0;
+    }
+
+    header .back-button {
+      background-color: #FF5D87;
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    header .back-button:hover {
+      background-color: #FF3C6B;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 36px;
+      text-align: center;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .day-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-card h3 {
+      margin-top: 0;
+      color: #FF5D87;
+      font-size: 24px;
+    }
+
+    .meal-info {
+      margin-top: 10px;
+    }
+
+    .meal-info div {
+      margin-bottom: 10px;
+    }
+
+    .meal-info strong {
+      color: #444;
+    }
+
+    .meal-info .meal-time {
+      text-align: right;
+      color: #888;
+    }
+
+    .total-protein {
+      margin-top: 20px;
+      text-align: right;
+      font-weight: bold;
+      color: #FF5D87;
+    }
+
+    .cta-button {
+      display: block;
+      width: max-content;
+      margin: 30px auto 0;
+      background-color: #FF8DAA;
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .cta-button:hover {
+      background-color: #FF5D87;
+    }
+
+    footer {
+      background-color: #FF8DAA;
+      padding: 20px 40px;
+      color: white;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .toggle-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0 10px;
+      gap: 10px;
+    }
+   
+    h2 {
+      font-size: 36px;
+      text-align: center;
+      color: #444;
+      margin: 0 0 30px;
+    }
+
+    .toggle-text {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .toggle-switch {
+      width: 60px;
+      height: 30px;
+      background-color: #ccc;
+      border-radius: 15px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .toggle-switch::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      top: 3px;
+      left: 3px;
+      border-radius: 50%;
+      background-color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .toggle-switch.active {
+      background-color: #FF5D87;
+    }
+
+    .toggle-switch.active::before {
+      transform: translateX(30px);
+    }
+   
+    .toggle-button {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+#nonVegButton {
+  background-color: #FFB5C8;
+}
+
+#nonVegButton:hover {
+  background-color: #FF8DAA;
+}
+
+  </style>
+</head>
+<body>
+
+
+<header>
+  <h1>PROTON</h1>
+  <div style="display: flex; align-items: center; gap: 16px;">
+<button id="nonVegButton" class="back-button" onclick="window.location.href='pro_v.html'">"Going Green? Tap Here!"</button>
+    <button class="back-button" onclick="window.location.href='main.html'">Back to Home</button>
+  </div>
+</header>
+
+    <!-- Meal Plan Details -->
+  <section>
+    <h2>Your Weekly Meal Plan</h2>
+
+    <!-- Day-wise Cards -->
+    <div class="day-card">
+      <h3>Monday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Scrambled Eggs, Oats, 5 Almonds
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Grilled Chicken Breast, Quinoa, Steamed Broccoli
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Greek Yogurt with Honey
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Baked Salmon, Sweet Potato, Sautéed Spinach
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 164g</div>
+    </div>
+
+    <div class="day-card">
+      <h3>Tuesday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Protein Smoothie, Whole Wheat Toast, 5 Almonds
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Grilled Mutton, Brown Rice, Roasted Veggies
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Mixed Nuts
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Tofu Stir-fry, Sweet Potato, Spinach Salad
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 187g</div>
+    </div>
+
+    <div class="day-card">
+      <h3>Wednesday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Chia Pudding, Protein Shake, 5 Almonds
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Baked Fish, Brown Rice, Stir-fried Veggies
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Protein Bar
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Grilled Chicken, Quinoa, Steamed Broccoli
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 175g</div>
+    </div>
+
+    <div class="day-card">
+      <h3>Thursday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Scrambled Tofu, Avocado Toast, 5 Almonds
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Beef Steak, Mashed Sweet Potatoes, Steamed Green Beans
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Apple with Peanut Butter
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Grilled Shrimp, Couscous, Roasted Asparagus
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 160g</div>
+    </div>
+
+    <div class="day-card">
+      <h3>Friday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Greek Yogurt, Granola, Berries
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Grilled Turkey Burger, Quinoa Salad, Steamed Broccoli
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Cottage Cheese with Pineapple
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Baked Cod, Couscous, Roasted Veggies
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 182g</div>
+    </div>
+
+    <div class="day-card">
+      <h3>Saturday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Omelette with Veggies, 2 Whole Wheat Toasts
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Grilled Chicken Salad, Roasted Sweet Potatoes
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Chia Pudding with Coconut Flakes
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Spaghetti with Turkey Meatballs, Side Salad
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 168g</div>
+    </div>
+
+    <div class="day-card">
+      <h3>Sunday</h3>
+      <div class="meal-info">
+        <div>
+          <strong>Breakfast:</strong> Smoothie Bowl with Mixed Fruits and Seeds
+          <div class="meal-time">8:00 AM - 9:00 AM</div>
+        </div>
+        <div>
+          <strong>Lunch:</strong> Grilled Salmon, Brown Rice, Steamed Veggies
+          <div class="meal-time">12:30 PM - 1:00 PM</div>
+        </div>
+        <div>
+          <strong>Snack:</strong> Hummus with Veggie Sticks
+          <div class="meal-time">4:00 PM - 4:30 PM</div>
+        </div>
+        <div>
+          <strong>Dinner:</strong> Vegan Burrito Bowl with Black Beans, Quinoa, and Guacamole
+          <div class="meal-time">6:30 PM - 7:00 PM</div>
+        </div>
+      </div>
+      <div class="total-protein">Total Protein: 192g</div>
+    </div>
+
+
+    <!-- Call to action -->
+    <a href="checkout.html" class="cta-button">Proceed to Checkout</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 PROTON | All rights reserved</p>
+  </footer>
+  <script>
+  const nonVegButton = document.getElementById('nonVegButton');
+  nonVegButton.addEventListener('click', () => {
+    console.log("Switched to Non-Veg mode!");
+    // You can add logic here to update meals dynamically
+  });
+  </script>
+
+</body>
+</html>
